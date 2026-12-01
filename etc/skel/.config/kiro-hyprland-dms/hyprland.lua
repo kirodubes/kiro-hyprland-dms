@@ -274,7 +274,10 @@ on_start("kiro-kvantum-default")   -- Qt: KvGnomeDark (matches adw-gtk3-dark) un
 -- until hovered. Real hardware and QEMU keep GPU rendering. sh -c because on_start has no shell.
 -- Output goes to $XDG_RUNTIME_DIR/dms-start.log: the bar was missing on a live-ISO login while the same
 -- command started fine later, and without a log there is no trace of why it exited at startup.
-on_start([[sh -c 'log="$XDG_RUNTIME_DIR/dms-start.log"; echo "$(date) WAYLAND_DISPLAY=$WAYLAND_DISPLAY" >"$log"; if [ "$(systemd-detect-virt)" = oracle ]; then export LIBGL_ALWAYS_SOFTWARE=1; fi; exec dms run >>"$log" 2>&1']])
+-- First start only (no DMS settings yet): DMS starts on the wallpaper (Dynamic) theme instead of purple, so the
+-- first-run script needs no `dms restart`, which emptied the bar for ~3 s. DMS fills every other key with its
+-- defaults (a settings file without configVersion counts as current). Never touches existing settings.
+on_start([[sh -c 'log="$XDG_RUNTIME_DIR/dms-start.log"; echo "$(date) WAYLAND_DISPLAY=$WAYLAND_DISPLAY" >"$log"; s="${XDG_CONFIG_HOME:-$HOME/.config}/dms/settings.json"; if [ ! -e "$s" ]; then mkdir -p "${s%/*}" && echo "{\"currentThemeName\": \"dynamic\"}" >"$s" && echo "seeded $s" >>"$log"; fi; if [ "$(systemd-detect-virt)" = oracle ]; then export LIBGL_ALWAYS_SOFTWARE=1; fi; exec dms run >>"$log" 2>&1']])
 -- First-login only: point DMS's wallpaper at the shipped Kiro wallpaper so the desktop is
 -- Kiro-branded out of the box (DMS then derives its matugen palette from it). Self-guards on
 -- a stamp file, so it is a no-op on every later login and never fights a user's later pick.

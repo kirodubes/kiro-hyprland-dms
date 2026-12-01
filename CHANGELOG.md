@@ -3,6 +3,32 @@
 All notable changes to this config package are documented here.
 Format: one entry per date (`YYYY.MM.DD`), newest first.
 
+## 2026.12.01
+
+### What Changed
+- **The bar no longer vanishes for ~3 s at the first login.** The first-run script switched DMS from its purple
+  default to the Dynamic theme with `dms restart`, which emptied the bar and left a polkit prompt in that window
+  without an agent (one kiro-audit FAIL on msi, 2026-11-03). DMS's start line now writes
+  `{"currentThemeName": "dynamic"}` to `~/.config/dms/settings.json` when that file does not exist yet, so DMS starts
+  on the Dynamic theme and no restart is needed.
+
+### Technical Details
+- Proven on riker (Hyprland DMS v26.12.01 install, fresh users, autologin): unpatched, DMS was restarted 14 s after
+  login (`dms run -d --daemon-child`, started 16:39:04 after login 16:38:50); patched, the original `dms run` and `qs`
+  from 16:44:32 kept running, theme dynamic, all three first-run stamps at 16:44:42, screenshot: Kiro wallpaper with
+  the bar already in its colours, 0 failed units.
+- DMS 2.1.2 (`Common/SettingsData.qml` + `settings/SettingsStore.js`): `migrateToVersion()` returns null for a file
+  without `configVersion` ("hand-written … files carry no version and are authored against the current format") and
+  `parse()` assigns the spec default to every missing key, so a one-key file is a complete settings file. DMS rewrites
+  it at its first save (riker: 8 keys, `configVersion` 42). The old "no seed" rule was about a skel copy; this is a
+  runtime seed of a file that does not exist yet, so existing settings are never touched.
+- `firstrun-wallpaper.sh` is unchanged: `dynamic_theme()` finds "dynamic" and stamps without a restart; when the seed
+  could not land (a future DMS renames the key) it still falls back to the old switch + restart.
+
+### Files Modified
+- `etc/skel/.config/kiro-hyprland-dms/hyprland.lua` (the `dms run` on_start line)
+- `CLAUDE.md`, `CHANGELOG.md`
+
 ## 2026.11.15
 
 ### What Changed

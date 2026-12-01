@@ -64,8 +64,9 @@ Same Hyprland compositor, DMS as the shell. It is the Hyprland twin of
   blessed Hyprland rule) is kept so the shell doesn't flicker on reload.
 - `hl.exec_cmd` execs argv directly (no shell) — the archiso-gated installer line
   is wrapped in `sh -c '…'` so the `[ ]` test + `&&` are interpreted.
-- No DMS `settings.json` is seeded (runtime-generated; a partial seed risks its
-  schema). Wallpaper is branded once via `scripts/firstrun-wallpaper.sh` (guarded,
+- No DMS `settings.json` ships in skel. The `dms run` start line writes `{"currentThemeName": "dynamic"}` only
+  when `~/.config/dms/settings.json` does not exist yet (DMS fills the rest with defaults; a file without
+  `configVersion` counts as current), so the first login needs no `dms restart` (2026-12-01). Wallpaper is branded once via `scripts/firstrun-wallpaper.sh` (guarded,
   polls for `dms ipc` readiness) — same pattern as `kiro-niri-dms`.
   The same script's `screen_off()` step sets DMS's screen-off to 15 min (`acMonitorTimeout` /
   `batteryMonitorTimeout` 900, only where still 0) — DMS's own default is never. Idle lock stays off.
