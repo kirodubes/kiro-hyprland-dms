@@ -3,6 +3,24 @@
 All notable changes to this config package are documented here.
 Format: one entry per date (`YYYY.MM.DD`), newest first.
 
+## 2026.12.02
+
+### What Changed
+- **DMS keeps the notifications at login; mako can no longer take them.** mako comes along through
+  kiro-wayland-dotfiles and D-Bus starts it when an app sends a notification before DMS is up. mako then held
+  `org.freedesktop.Notifications` for the whole session: toasts in mako's style and an empty notification centre
+  (riker, 2026-12-01: 5 of 9 fresh DMS logins, through kiro-news). A `mako.service` drop-in now refuses mako while
+  this edition runs, like the Impasto and Caelestia editions. Other editions on the same machine keep mako.
+
+### Technical Details
+- `usr/lib/systemd/user/mako.service.d/kiro-hyprland-dms.conf`: `ExecCondition` with `pgrep -f "[k]iro-hyprland-dms/hyprland[.]lua"`: the session wrapper starts Hyprland with that config. The `[k]` and `[.]` stop pgrep from matching the `sh -c` line itself (a plain pattern always matched and refused mako in every session); no backslash, since systemd parses escapes in Exec lines.
+- Tested on riker (Hyprland DMS SSD, 2026-12-02) with fresh users per session: inside each session the condition of
+  the own edition refuses mako (exit 1) and the other edition's allows it (exit 0); `systemctl --user start
+  mako.service` leaves mako stopped and `qs` keeps the name.
+
+### Files Modified
+- `usr/lib/systemd/user/mako.service.d/kiro-hyprland-dms.conf` (new)
+
 ## 2026.12.01
 
 ### What Changed
