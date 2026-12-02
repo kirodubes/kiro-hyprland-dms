@@ -13,7 +13,10 @@ Format: one entry per date (`YYYY.MM.DD`), newest first.
   this edition runs, like the Impasto and Caelestia editions. Other editions on the same machine keep mako.
 
 ### Technical Details
-- `usr/lib/systemd/user/mako.service.d/kiro-hyprland-dms.conf`: `ExecCondition` with `pgrep -f "[k]iro-hyprland-dms/hyprland[.]lua"`: the session wrapper starts Hyprland with that config. The `[k]` and `[.]` stop pgrep from matching the `sh -c` line itself (a plain pattern always matched and refused mako in every session); no backslash, since systemd parses escapes in Exec lines.
+- `usr/lib/systemd/user/mako.service.d/kiro-hyprland-dms.conf`: `ExecCondition` with `pgrep -f
+  "[k]iro-hyprland-dms/hyprland[.]lua"`: the session wrapper starts Hyprland with that config. The `[k]` and `[.]`
+  stop pgrep from matching the `sh -c` line itself (a plain pattern always matched and refused mako in every session);
+  no backslash, since systemd parses escapes in Exec lines.
 - Tested on riker (Hyprland DMS SSD, 2026-12-02) with fresh users per session: inside each session the condition of
   the own edition refuses mako (exit 1) and the other edition's allows it (exit 0); `systemctl --user start
   mako.service` leaves mako stopped and `qs` keeps the name.
