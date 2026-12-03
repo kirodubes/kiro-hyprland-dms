@@ -3,6 +3,17 @@
 All notable changes to this config package are documented here.
 Format: one entry per date (`YYYY.MM.DD`), newest first.
 
+## 2026.12.03
+
+### What Changed
+- CLAUDE.md no longer lists kiro-hyprland-noctura among the noctalia editions: kiro-hyprland-noctura is retired (never an official edition; packages and repos deleted).
+
+### Technical Details
+- Docs only; no package change.
+
+### Files Modified
+- `CLAUDE.md`
+
 ## 2026.12.02
 
 ### What Changed

@@ -73,7 +73,7 @@ Same Hyprland compositor, DMS as the shell. It is the Hyprland twin of
 
 ## Quickshell / noctalia incompatibility (hard conflict)
 - DMS 1.5.0 needs the **modern upstream `quickshell`** (extra, 0.3.0+). The **noctalia editions**
-  (`kiro-hyprland-noctalia`, `kiro-niri-noctalia`, `kiro-hyprland-noctura`) pull `noctalia-shell` →
+  (`kiro-hyprland-noctalia`, `kiro-niri-noctalia`) pull `noctalia-shell` →
   **`noctalia-qs`**, noctalia's own pinned Quickshell fork that `Provides`+`Conflicts` `quickshell`
   and is too old for DMS (its `FileBrowserModal.qml` references a `parentWindow` property absent in
   `noctalia-qs 0.0.12` → Quickshell exits 255 → the DMS shell/bar/wallpaper **silently never
