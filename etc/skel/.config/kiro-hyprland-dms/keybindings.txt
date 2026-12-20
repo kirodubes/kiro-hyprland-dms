@@ -149,6 +149,7 @@
   super + shift + X       Logout menu
   super + Escape          Kill mode
   super + ctrl + S        Show keybindings
+  super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)
   ctrl + alt + K          Logout menu
   ctrl + alt + L          Logout settings
   super + shift + R       Reload Hyprland

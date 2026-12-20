@@ -329,6 +329,7 @@ bind(mod .. " + X",              "Logout menu",      run(logout))
 bind(mod .. " + SHIFT + X",      "Power menu",       run(powermenu))
 bind(mod .. " + Escape",         "Kill mode",        run("hyprctl kill"))
 bind(mod .. " + CTRL + S",       "Show keybindings", run(keybindings))
+bind(mod .. " + CTRL + SHIFT + G", "Gaming Tweak Tool", run("gaming-tweak-tool"))
 bind("CTRL + ALT + K",           "Logout menu",      run(logout))
 bind(mod .. " + SHIFT + R",      "Reload Hyprland",  run("hyprctl reload"))
 
