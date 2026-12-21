@@ -485,7 +485,7 @@ bind("ALT + T",     "Trash wallpaper",    run("variety --trash"))
 bind("ALT + F",     "Favorite wallpaper", run("variety --favorite"))
 bind("ALT + Up",    "Pause wallpaper",    run("variety --pause"))
 bind("ALT + Down",  "Resume wallpaper",   run("variety --resume"))
-bind("ALT + W",     "Wallpaper selector", run("variety --selector"))
+bind(mod .. " + CTRL + Space", "Wallpaper selector", run("variety --selector"))
 -- Alt+Shift: the same commands, so the keys match the editions where Alt+Shift+N recolours. Here DMS
 -- re-themes from every wallpaper, so Alt and Alt+Shift do the same thing.
 bind("ALT + SHIFT + N", "Next wallpaper",     run("variety --next"))

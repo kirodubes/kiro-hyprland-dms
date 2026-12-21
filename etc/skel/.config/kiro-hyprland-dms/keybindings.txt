@@ -133,7 +133,7 @@
   alt + F                 Favorite wallpaper
   alt + Up                Pause wallpaper
   alt + Down              Resume wallpaper
-  alt + W                 Wallpaper selector
+  super + ctrl + Space    Wallpaper selector
   alt + shift + N         Next wallpaper
   alt + shift + P         Previous wallpaper
   alt + shift + T         Trash wallpaper

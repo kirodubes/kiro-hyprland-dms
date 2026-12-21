@@ -3,6 +3,19 @@
 All notable changes to this config package are documented here.
 Format: one entry per date (`YYYY.MM.DD`), newest first.
 
+## 2026.12.21
+
+### What Changed
+- **Super+Ctrl+Space opens the Variety wallpaper selector**, the same key as on ohmychadwm, every X11 TWM
+  and the full desktops (Erik: "should be on all wayland"). Alt+W no longer opens it: Super+Ctrl+Space is the
+  only selector key now. Ctrl+Alt+W (fastfetch-tweak-tool) is unchanged.
+- Both `hyprland.lua` and its dual-screen variant.
+
+### Files Modified
+- `etc/skel/.config/kiro-hyprland-dms/` dual-screen variant of `hyprland.lua`
+- `etc/skel/.config/kiro-hyprland-dms/hyprland.lua`
+- `etc/skel/.config/kiro-hyprland-dms/keybindings.txt`
+
 ## 2026.12.20
 
 ### What Changed
