@@ -3,6 +3,15 @@
 All notable changes to this config package are documented here.
 Format: one entry per date (`YYYY.MM.DD`), newest first.
 
+## 2026.12.26
+
+### Super + Ctrl + Shift + V: Virtual Machine Tweak Tool
+
+- **What Changed:** Super + Ctrl + Shift + V opens the Virtual Machine Tweak Tool (Erik), next to G for the Gaming Tweak Tool, the same key on every Kiro
+  desktop. With Virtual Machine Tweak Tool Premium installed it opens Premium.
+- **Technical Details:** the key was free here. New users get it; existing users keep their own configuration.
+- **Files Modified:** `hyprland-hq-dualscreen.lua`, `hyprland.lua`, `keybindings.txt`, `CHANGELOG.md`
+
 ## 2026.12.21
 
 ### What Changed

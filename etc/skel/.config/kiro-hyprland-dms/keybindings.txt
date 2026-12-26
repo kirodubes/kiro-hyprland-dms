@@ -150,6 +150,7 @@
   super + Escape          Kill mode
   super + ctrl + S        Show keybindings
   super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)
+  super + ctrl + shift + v  virtual-machine-tweak-tool (QEMU, VirtualBox)
   ctrl + alt + K          Logout menu
   ctrl + alt + L          Logout settings
   super + shift + R       Reload Hyprland
