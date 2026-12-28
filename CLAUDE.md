@@ -11,7 +11,13 @@ Same Hyprland compositor, DMS as the shell. It is the Hyprland twin of
 
 ## Edition spec (the WM-variable matrix)
 - **Compositor:** Hyprland 0.55+ (wlroots-based; native XWayland).
-- **Config language:** Lua (`hl.*` API). Single `etc/skel/.config/kiro-hyprland-dms/hyprland.lua`
+- **Layered defaults (2026-12-28):** edit Kiro's defaults in `etc/skel/.config/kiro-hyprland-dms/hyprland.lua` as before.
+  The recipe ships that file as the golden copy in `/usr/share/kiro/kiro-hyprland-dms/` and puts
+  `usr/share/kiro-hyprland-dms/loader.lua` in skel as `hyprland.lua`. The loader reads the golden copy, which reads the
+  user's `custom.lua`, then the Premium app's `appearance.lua`. The session wrapper swaps in the loader at login, only for a
+  file whose hash Kiro once shipped (`shipped-hashes.txt`, made from git history: commit before building). Never prepend the
+  golden folder to `package.path`: it holds a `custom.lua` too, which would hide the user's.
+- **Config language:** Lua (`hl.*` API). One file, `etc/skel/.config/kiro-hyprland-dms/hyprland.lua`
   (Hyprland pointed at it by the `kiro-hyprland-dms-session` wrapper via `--config`).
 - **Desktop shell:** **DankMaterialShell (DMS)** — a Quickshell + Material 3 shell
   (`dms-shell` from Arch `extra`, which also ships the `dms`

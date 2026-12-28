@@ -26,12 +26,31 @@ per-login.
   (`hyprland.lua`), a `keybindings.txt` cheat sheet, a GTK→gsettings import
   helper, the Kiro wallpaper (`bg/kiro.jpg`) and a first-run script that points
   DMS's wallpaper at it.
+- `etc/skel/.config/kiro-hyprland-dms/custom.lua` — your own settings; see
+  "Your own changes".
+- `usr/share/kiro-hyprland-dms/loader.lua` — the short `hyprland.lua` a user gets.
+  It reads Kiro's config from the package, so updates reach everybody.
 - `etc/skel/.config/kiro-hyprland-dms/hyprland-hq-dualscreen.lua` — a complete
   working two-screen example (10+10 workspaces); see "Dual-monitor setup".
 - `usr/bin/kiro-hyprland-dms-session` + `usr/share/wayland-sessions/kiro-hyprland-dms.desktop`
   — the "Kiro Hyprland Dms" login entry, which starts Hyprland under uwsm pointed
   at this edition's own config folder.
 - A pacman hook that keeps upstream's plain "Hyprland" sessions hidden.
+
+## Your own changes
+
+Put them in `~/.config/kiro-hyprland-dms/custom.lua`. It is read after Kiro's
+defaults, so your settings win, and an update never touches the file. Examples are
+in it. To change a key Kiro already uses, `hl.unbind` it first.
+
+`hyprland.lua` in the same folder only loads Kiro's defaults from
+`/usr/share/kiro/kiro-hyprland-dms/kiro-hyprland-dms/`. That way a new key or a fix
+reaches you with the package update, at your next login.
+
+**Already using this edition?** At your next login your `hyprland.lua` is switched to
+the new way if you never edited it; the old file is kept in
+`.kiro-before-layered-<date>/`. If you did edit it, nothing changes, and
+`LAYERED-DEFAULTS.txt` in the folder says how to switch yourself.
 
 ## How to install
 
@@ -56,9 +75,9 @@ position = "auto", scale = 1 })`) and gives you workspaces `1..10` on `SUPER + 1
 It can also drive a **two-screen workstation** with 10 workspaces pinned to each
 screen (chadwm-style 10 + 10: `SUPER` drives the left screen, `SUPER + ALT` the
 right). Because monitors are identified by **hardware-specific names**, that layout
-ships **disabled** — you enable it by editing your own config. Everything lives in
-[`hyprland.lua`](etc/skel/.config/kiro-hyprland-dms/hyprland.lua); nothing else
-needs to change.
+ships **disabled** — you enable it in your own
+[`custom.lua`](etc/skel/.config/kiro-hyprland-dms/custom.lua); nothing else needs to
+change.
 
 > **Shortcut:** a complete, working two-screen config ships as
 > [`hyprland-hq-dualscreen.lua`](etc/skel/.config/kiro-hyprland-dms/hyprland-hq-dualscreen.lua).
@@ -67,7 +86,8 @@ needs to change.
 > cp ~/.config/kiro-hyprland-dms/hyprland-hq-dualscreen.lua \
 >    ~/.config/kiro-hyprland-dms/hyprland.lua
 > ```
-> The steps below build the same thing up piece by piece if you prefer.
+> This is a full config of its own, so package updates no longer change it. The steps
+> below do the same in `custom.lua` and keep the updates.
 
 ### 1. Find your monitor names
 
@@ -84,16 +104,7 @@ Each screen prints a `description:` line, e.g.
 
 ### 2. Declare your two monitors
 
-In `hyprland.lua`, find the **"Monitors & scaling"** section. The single-monitor
-default is active:
-
-```lua
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
-```
-
-Below it is a commented **"Dual monitor (OPTIONAL)"** block. **Comment out the
-single-monitor line above**, then uncomment and edit the block, filling in your
-own descriptions and pixel positions:
+Add this to `custom.lua`, with your own descriptions and pixel positions:
 
 ```lua
 local mon_left  = "desc:BNQ BenQ GW2780 ABC1234"   -- your LEFT screen
@@ -118,23 +129,17 @@ end
 
 ### 3. Enable the two-screen keybinds (10 + 10)
 
-By default `SUPER + 1..0` selects workspaces `1..10`. To drive the **right**
-screen with `SUPER + ALT + 1..0` (workspaces `11..20`), find the **"Workspaces
-1..10"** keybind loop near the bottom of `hyprland.lua` and replace it with:
+`SUPER + 1..0` already selects workspaces `1..10`. To drive the **right** screen with
+`SUPER + ALT + 1..0` (workspaces `11..20`), add this to `custom.lua` too:
 
 ```lua
 for i = 1, 10 do
   local key   = "code:" .. tostring(i + 9)   -- code:10 = "1" … code:19 = "0"
-  local left  = tostring(i)                  -- 1..10  → left monitor
   local right = tostring(i + 10)             -- 11..20 → right monitor
 
-  bind(mod .. " + " .. key,               "Workspace " .. left,          hl.dsp.focus({ workspace = left }))
-  bind(mod .. " + CTRL + " .. key,        "Move to workspace " .. left,  hl.dsp.window.move({ workspace = left }))
-  bind(mod .. " + SHIFT + " .. key,       "Send to workspace " .. left,  hl.dsp.window.move({ workspace = left, follow = false }))
-
-  bind(mod .. " + ALT + " .. key,         "Workspace " .. right,         hl.dsp.focus({ workspace = right }))
-  bind(mod .. " + ALT + CTRL + " .. key,  "Move to workspace " .. right, hl.dsp.window.move({ workspace = right }))
-  bind(mod .. " + ALT + SHIFT + " .. key, "Send to workspace " .. right, hl.dsp.window.move({ workspace = right, follow = false }))
+  hl.bind("SUPER + ALT + " .. key,         hl.dsp.focus({ workspace = right }), { description = "Workspace " .. right })
+  hl.bind("SUPER + ALT + CTRL + " .. key,  hl.dsp.window.move({ workspace = right }), { description = "Move to workspace " .. right })
+  hl.bind("SUPER + ALT + SHIFT + " .. key, hl.dsp.window.move({ workspace = right, follow = false }), { description = "Send to workspace " .. right })
 end
 ```
 
@@ -143,8 +148,7 @@ following; `ALT` selects the right screen.
 
 ### 4. (Optional) Pin specific apps to a screen
 
-To always open an app on a given workspace/screen, add a window rule in the
-**"Window rules"** section (there is a commented example there). For instance, to
+To always open an app on a given workspace/screen, add a window rule to `custom.lua`. For instance, to
 park Firefox on workspace 10 (left screen) and Vivaldi on 20 (right screen):
 
 ```lua
