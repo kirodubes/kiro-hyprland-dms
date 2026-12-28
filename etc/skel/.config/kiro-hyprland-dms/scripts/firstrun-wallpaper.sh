@@ -33,9 +33,10 @@ wallpaper="$dir/bg/kiro.jpg"
 [ -e "$stamp" ] && [ -e "$theme_stamp" ] && [ -e "$screen_stamp" ] && exit 0
 
 # `dms ipc` unpacks the embedded UI itself when it isn't there yet; calling it while `dms run`
-# is still unpacking at first login makes `dms run` exit (FATAL extract embedded UI). Wait for qs.
+# is still unpacking at first login makes `dms run` exit (FATAL extract embedded UI). Wait for the UI's own process:
+# `dms qs -p …` since DMS 2.2 (dux-qt-runtime), `qs` before.
 n=0
-until pgrep -u "$(id -u)" -x qs >/dev/null; do
+until pgrep -u "$(id -u)" -f 'dms qs -p ' >/dev/null || pgrep -u "$(id -u)" -x qs >/dev/null; do
     n=$((n + 1)); [ "$n" -ge 120 ] && exit 0
     sleep 0.5
 done
@@ -50,7 +51,10 @@ set_wallpaper() {
     i=0
     stable=0
     while [ "$i" -lt 180 ]; do
-        if [ "$(dms ipc call wallpaper get 2>/dev/null)" = "$wallpaper" ]; then
+        now="$(dms ipc call wallpaper get 2>/dev/null)"
+        # DMS starts without a wallpaper, so another file is the user's own choice (an install that missed this step)
+        case "$now" in "$wallpaper") ;; /*) : > "$stamp"; return 0 ;; esac
+        if [ "$now" = "$wallpaper" ]; then
             stable=$((stable + 1))
             if [ "$stable" -ge 10 ]; then
                 : > "$stamp"
