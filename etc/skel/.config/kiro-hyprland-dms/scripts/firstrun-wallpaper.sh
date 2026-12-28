@@ -108,6 +108,8 @@ theme_name() {
 # off. Only the untouched default is changed: a timeout the user picked stays.
 screen_off() {
     [ -e "$screen_stamp" ] && return 0
+    # On the live ISO the screens stay on: a slow install takes longer than 15 minutes
+    [ -d "${KIRO_LIVE_DIR:-/run/archiso}" ] && return 0
     i=0
     while [ "$i" -lt 60 ]; do
         ac="$(dms ipc call settings get acMonitorTimeout 2>/dev/null)"
