@@ -17,6 +17,8 @@ Format: one entry per date (`YYYY.MM.DD`), newest first.
   `hyprland-hq-dualscreen.lua` stays a full config of its own. No split into modules: later settings win, so one `custom.lua` is enough.
 - **Files Modified:** `usr/bin/kiro-hyprland-dms-session`, `usr/share/kiro-hyprland-dms/loader.lua`, `hyprland.lua`, `custom.lua`,
   `README.md`, `CLAUDE.md`, `CHANGELOG.md`; recipe `PKGBUILD`
+- **Later that day:** the "new key" example in `custom.lua` used Super + F12, which can be taken already; now Super + Ctrl + Y. Goes out with the
+  next build.
 
 ## 2026.12.26
 

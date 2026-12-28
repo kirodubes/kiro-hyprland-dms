@@ -8,7 +8,7 @@
 --   /usr/share/kiro/kiro-hyprland-dms/kiro-hyprland-dms/hyprland.lua
 
 -- A new key:
--- hl.bind("SUPER + F12", hl.dsp.exec_cmd("alacritty"), { description = "Terminal" })
+-- hl.bind("SUPER + CTRL + Y", hl.dsp.exec_cmd("alacritty"), { description = "Terminal" })
 
 -- Another program on a key Kiro already uses: free the key first, or both programs start.
 -- hl.unbind("SUPER + SHIFT + Return")
