@@ -34,4 +34,8 @@ cat > "$config" <<'EOF'
 import = [
     "~/.config/alacritty/dank-theme.toml",
 ]
+
+# Room around the text: without it round window corners cut into the first letters.
+[window]
+padding = { x = 24, y = 20 }
 EOF
